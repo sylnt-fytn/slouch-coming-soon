@@ -104,7 +104,9 @@
 </style>
 <style>
   :root{--bg:#0b0b0b;--ink:#f3f0e9;--lime:#dfff24;--red:#ed3029;--muted:#96958f;--line:#282824}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-y:auto!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;overflow-y:auto!important}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 35%,#1b1d12 0%,transparent 42%),radial-gradient(ellipse at 15% 85%,#17110f 0%,transparent 35%)}
 .noise{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #ffffff12;position:relative;z-index:10}
@@ -251,25 +253,28 @@ window.addEventListener('load', async () => {
     status.textContent = 'Tap to enable soundtrack';
   }
 });
-  const introScreen = document.getElementById('introScreen');
+const introScreen = document.getElementById('introScreen');
 const enterWorld = document.getElementById('enterWorld');
 
-enterWorld.addEventListener('click', async () => {
-  try {
-    await audio.play();
-    playing = true;
-    updateSound();
-  } catch (error) {
-    status.textContent = 'Tap sound to play';
-  }
+if (introScreen && enterWorld) {
+  introScreen.classList.remove('intro-exit');
 
-  introScreen.classList.add('intro-exit');
+  enterWorld.addEventListener('click', async () => {
+    try {
+      await audio.play();
+      playing = true;
+      updateSound();
+    } catch (error) {
+      status.textContent = 'Tap sound to play';
+    }
 
-  setTimeout(() => {
-    introScreen.remove();
-  }, 1000);
-});
-document.getElementById('interestForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').textContent='Thanks — this demo is ready to connect to a real registration list.'});
+    introScreen.classList.add('intro-exit');
+
+    setTimeout(() => {
+      introScreen.remove();
+    }, 1000);
+  });
+}
 </script>
 </body>
 </html>
