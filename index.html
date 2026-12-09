@@ -124,7 +124,7 @@ footer{padding:35px 7vw;display:flex;justify-content:space-between;align-items:c
 </main>
 <footer><span>SLOUCH® — Independent streetwear</span><span>First drop loading · South Africa</span></footer>
 <div class="audio-panel"><button id="play" aria-label="Play or pause soundtrack">▶</button><span id="audioStatus">Sound off</span><input id="volume" type="range" min="0" max="1" step=".01" value=".35" aria-label="Volume"><label class="upload-label">ADD TRACK<input type="file" id="trackFile" accept="audio/*"></label></div>
-<audio id="audio" loop></audio>
+<audio id="audio" loop preload="none" src="./slouch-theme.mp3"></audio>
 <script>
 const audio=document.getElementById('audio'), play=document.getElementById('play'), status=document.getElementById('audioStatus'), topBtn=document.getElementById('soundTop'), volume=document.getElementById('volume'), trackFile=document.getElementById('trackFile');
 let playing=false, objectUrl=null;
