@@ -5,7 +5,102 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0b0b">
 <title>SLOUCH® — First Drop Coming Soon</title>
-<style>
+/* SLOUCH CINEMATIC INTRO */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #080808;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro-screen::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: #c8ff00;
+  filter: blur(120px);
+  opacity: .12;
+  animation: introGlow 4s ease-in-out infinite alternate;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  padding: 25px;
+  animation: introReveal 1.8s ease both;
+}
+
+.intro-tag {
+  color: #c8ff00;
+  letter-spacing: 5px;
+  font-size: 10px;
+  margin-bottom: 25px;
+}
+
+.intro-title {
+  color: #c8ff00;
+  font-size: clamp(65px, 16vw, 130px);
+  font-weight: 1000;
+  letter-spacing: -7px;
+  text-shadow: 5px 5px #e53935;
+  margin: 0;
+}
+
+.intro-subtitle {
+  color: #eee;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+#enterWorld {
+  margin-top: 45px;
+  padding: 16px 30px;
+  background: #c8ff00;
+  color: #080808;
+  border: none;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#enterWorld:active {
+  transform: scale(.95);
+}
+
+.intro-hint {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+.intro-screen.intro-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes introReveal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introGlow {
+  from { transform: scale(.8); opacity: .08; }
+  to { transform: scale(1.2); opacity: .2; }
+}
+  <style>
 :root{--bg:#0b0b0b;--ink:#f3f0e9;--lime:#dfff24;--red:#ed3029;--muted:#96958f;--line:#282824}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 35%,#1b1d12 0%,transparent 42%),radial-gradient(ellipse at 15% 85%,#17110f 0%,transparent 35%)}
@@ -145,7 +240,34 @@ window.addEventListener('load', async () => {
     status.textContent = 'Tap to enable soundtrack';
   }
 });
+  const introScreen = document.getElementById('introScreen');
+const enterWorld = document.getElementById('enterWorld');
+
+enterWorld.addEventListener('click', async () => {
+  try {
+    await audio.play();
+    playing = true;
+    updateSound();
+  } catch (error) {
+    status.textContent = 'Tap sound to play';
+  }
+
+  introScreen.classList.add('intro-exit');
+
+  setTimeout(() => {
+    introScreen.remove();
+  }, 1000);
+});
 document.getElementById('interestForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').textContent='Thanks — this demo is ready to connect to a real registration list.'});
 </script>
 </body>
+  <div id="introScreen" class="intro-screen">
+  <div class="intro-content">
+    <p class="intro-tag">A NEW WORLD IS LOADING</p>
+    <h1 class="intro-title">SLOUCH</h1>
+    <p class="intro-subtitle">NOT JUST A BRAND. A STATE OF MIND.</p>
+    <button id="enterWorld">ENTER THE WORLD</button>
+    <p class="intro-hint">SOUND ON · EXPERIENCE SLOUCH</p>
+  </div>
+</div>
 </html>
