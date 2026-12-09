@@ -135,6 +135,16 @@ play.addEventListener('click',toggleSound);topBtn.addEventListener('click',toggl
 volume.addEventListener('input',()=>audio.volume=Number(volume.value));
 trackFile.addEventListener('change',()=>{const file=trackFile.files[0];if(!file)return;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);audio.src=objectUrl;audio.load();playing=false;updateSound();status.textContent='Track loaded — press play'});
 audio.addEventListener('ended',()=>{playing=false;updateSound()});
+  // Attempt automatic soundtrack playback
+window.addEventListener('load', async () => {
+  try {
+    await audio.play();
+    playing = true;
+    updateSound();
+  } catch (error) {
+    status.textContent = 'Tap to enable soundtrack';
+  }
+});
 document.getElementById('interestForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').textContent='Thanks — this demo is ready to connect to a real registration list.'});
 </script>
 </body>
